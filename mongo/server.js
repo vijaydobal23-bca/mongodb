@@ -305,10 +305,10 @@ async function Logical(){
   var product = await productModel.find({
     $and :[
       {category:"Electronics"},
-      {ratings:4.5}
+      {ratings:4.9}
     ]
   })
-
+  console.log("product is")
   console.log(product)
 
 }
