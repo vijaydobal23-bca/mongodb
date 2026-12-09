@@ -44,194 +44,86 @@ const productSchema = new mongoose.Schema({
 
 const productModel = mongoose.model("Product", productSchema);
 
-async function createProduct() {
-  const products = await productModel.insertMany(
-    db.products.insertMany([
-      {
-        name: "Gaming Laptop",
-        price: 85999,
-        category: "Computers",
-        stock: 30,
-        ratings: 4.9,
-        tags: ["gaming", "laptop"],
-        isAvailable: true,
-      },
-      {
-        name: "Wireless Mouse",
-        price: 799,
-        category: "Electronics",
-        stock: 120,
-        ratings: 4.5,
-        tags: ["computer", "accessory"],
-        isAvailable: true,
-      },
-      {
-        name: "Mechanical Keyboard",
-        price: 2499,
-        category: "Electronics",
-        stock: 80,
-        ratings: 4.8,
-        tags: ["gaming", "keyboard"],
-        isAvailable: true,
-      },
-      {
-        name: "iPhone 16",
-        price: 79999,
-        category: "Mobiles",
-        stock: 15,
-        ratings: 4.7,
-        tags: ["apple", "mobile"],
-        isAvailable: true,
-      },
-      {
-        name: "Samsung S24",
-        price: 69999,
-        category: "Mobiles",
-        stock: 0,
-        ratings: 4.6,
-        tags: ["samsung", "android"],
-        isAvailable: false,
-      },
-      {
-        name: "Smart Watch",
-        price: 4999,
-        category: "Wearables",
-        stock: 45,
-        ratings: 4.2,
-        tags: ["fitness", "smartwatch"],
-        isAvailable: true,
-      },
-      {
-        name: "Bluetooth Speaker",
-        price: 2999,
-        category: "Electronics",
-        stock: 60,
-        ratings: 4.3,
-        tags: ["audio", "bluetooth"],
-        isAvailable: true,
-      },
-      {
-        name: "Gaming Headphones",
-        price: 3499,
-        category: "Accessories",
-        stock: 25,
-        ratings: 4.8,
-        tags: ["gaming", "audio"],
-        isAvailable: true,
-      },
-      {
-        name: "USB Cable",
-        price: 299,
-        category: "Accessories",
-        stock: 200,
-        ratings: 3.9,
-        tags: ["charging", "cable"],
-        isAvailable: true,
-      },
-      {
-        name: "Power Bank",
-        price: 1499,
-        category: "Electronics",
-        stock: 0,
-        ratings: 4.1,
-        tags: ["charging", "portable"],
-        isAvailable: false,
-      },
-      {
-        name: "Dell Monitor",
-        price: 12999,
-        category: "Computers",
-        stock: 18,
-        ratings: 4.5,
-        tags: ["monitor", "office"],
-        isAvailable: true,
-      },
-      {
-        name: "Webcam",
-        price: 1999,
-        category: "Accessories",
-        stock: 35,
-        ratings: 4.0,
-        tags: ["camera", "office"],
-        isAvailable: true,
-      },
-      {
-        name: "Gaming Chair",
-        price: 15999,
-        category: "Furniture",
-        stock: 12,
-        ratings: 4.7,
-        tags: ["gaming", "chair"],
-        isAvailable: true,
-      },
-      {
-        name: "Office Desk",
-        price: 8999,
-        category: "Furniture",
-        stock: 8,
-        ratings: 4.2,
-        tags: ["office", "desk"],
-        isAvailable: true,
-      },
-      {
-        name: "Tablet",
-        price: 24999,
-        category: "Mobiles",
-        stock: 22,
-        ratings: 4.4,
-        tags: ["android", "tablet"],
-        isAvailable: true,
-      },
-      {
-        name: "Printer",
-        price: 6999,
-        category: "Computers",
-        stock: 10,
-        ratings: 3.8,
-        tags: ["office", "printing"],
-        isAvailable: true,
-      },
-      {
-        name: "SSD 1TB",
-        price: 6499,
-        category: "Computers",
-        stock: 50,
-        ratings: 4.9,
-        tags: ["storage", "computer"],
-        isAvailable: true,
-      },
-      {
-        name: "Smart TV",
-        price: 45999,
-        category: "Electronics",
-        stock: 5,
-        ratings: 4.6,
-        tags: ["smart", "entertainment"],
-        isAvailable: true,
-      },
-      {
-        name: "Running Shoes",
-        price: 2999,
-        category: "Fashion",
-        stock: 40,
-        ratings: 4.3,
-        tags: ["sports", "shoes"],
-        isAvailable: true,
-      },
-      {
-        name: "Backpack",
-        price: 1299,
-        category: "Fashion",
-        stock: 65,
-        ratings: 4.1,
-        tags: ["travel", "bag"],
-        isAvailable: true,
-      },
-    ]),
-  );
+async function createProducts() {
+  const products = await productModel.insertMany([
+    {
+      name: "Wireless Mouse",
+      price: 799,
+      category: "Electronics",
+      stock: 120,
+      ratings: 4.5,
+      tags: ["computer", "accessory"],
+      createdAt: new Date("2026-01-10")
+    },
+    {
+      name: "Mechanical Keyboard",
+      price: 2499,
+      category: "Electronics",
+      stock: 80,
+      ratings: 4.8,
+      tags: ["gaming", "keyboard"],
+      createdAt: new Date("2026-02-15")
+    },
+    {
+      name: "Gaming Laptop",
+      price: 85999,
+      category: "Computers",
+      stock: 30,
+      ratings: 4.9,
+      tags: ["gaming", "laptop"],
+      createdAt: new Date("2026-03-20")
+    },
+    {
+      name: "USB Cable",
+      price: 299,
+      category: "Accessories",
+      stock: 200,
+      ratings: 4.1,
+      tags: ["usb", "cable"],
+      createdAt: new Date("2026-04-05")
+    },
+    {
+      name: "Monitor",
+      price: 15999,
+      category: "Electronics",
+      stock: 45,
+      ratings: 4.7,
+      tags: ["display", "computer"],
+      createdAt: new Date("2026-05-12")
+    },
+    {
+      name: "Smartphone",
+      price: 25999,
+      category: "Mobiles",
+      stock: 65,
+      ratings: 4.6,
+      tags: ["mobile", "android"],
+      createdAt: new Date("2026-06-18")
+    },
+    {
+      name: "Headphones",
+      price: 1999,
+      category: "Accessories",
+      stock: 150,
+      ratings: 4.3,
+      tags: ["audio", "wireless"],
+      createdAt: new Date("2026-07-22")
+    },
+    {
+      name: "Gaming Mouse",
+      price: 1499,
+      category: "Electronics",
+      stock: 90,
+      ratings: 4.6,
+      tags: ["gaming", "mouse"],
+      createdAt: new Date("2026-08-30")
+    }
+  ]);
 
   console.log(products);
 }
+
+
 
 async function CRUD() {
   //find command
@@ -298,19 +190,29 @@ async function CMOP() {
   })
   console.log(document);
 }
-CMOP();
 
 
-async function Logical(){
+
+async function Logical() {
   var product = await productModel.find({
-    $and :[
-      {category:"Electronics"},
-      {ratings:4.9}
+    $and: [
+      { price: { $gt: 10000 } },
+      { category: "Computers" }
+    ]
+  });
+
+  console.log("product is");
+  console.log(product);
+
+  product = await productModel.find({
+    $or:[
+      {category:"Computers"},
+      {category : "Electronics"}
+    
     ]
   })
-  console.log("product is")
-  console.log(product)
 
+  console.log(product)
 }
 
 Logical();
