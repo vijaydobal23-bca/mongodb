@@ -215,4 +215,96 @@ async function Logical() {
   console.log(product)
 }
 
-Logical();
+
+
+
+async function shapingResult() {
+  // Sort by price ascending, then ratings ascending
+  var product = await productModel.find()
+    .sort({ price: 1, ratings: 1 });
+
+  console.log("Ascending Sort:");
+  console.log(product);
+
+  // Sort descending, skip first 3, get next 3
+  var product = await productModel.find()
+    .sort({ price: -1 })
+    .skip(3)
+    .limit(3);
+
+  console.log("Pagination:");
+  console.log(product);
+}
+
+async function Aggrigate() {
+  var product = await productModel.aggregate([
+    {
+      $match: { category: "Electronics" }
+    }
+  ]);
+
+  console.log("Aggregation Result:");
+  console.log(product);
+
+  product = await productModel.aggregate([
+    {
+      $match:{category:"Electronics"}
+    },
+
+    {
+      $project:{name:1 , ratings:1}
+    }
+  ])
+
+  product =  await productModel.aggregate([
+    {
+      $group: {
+        _id: null,
+        averagePrice: { $avg: "$price" }
+      }
+    }
+  ]);
+
+  product = await productModel.aggregate([
+    {
+      $sort:{price:1}
+    },
+    {
+      $limit:3
+    },{
+      $skip:3
+    }
+  ])
+
+
+  console.log(product)
+}
+
+
+async function aggrigationAccumators(){
+   var product = await productModel.aggregate([
+    {
+      $match:{category:"Electronics"}
+    },
+    {
+      $group:{
+        _id:null,
+        avgRatings:{$avg:"$ratings"}
+      }
+    }
+   ])
+
+
+   product = await productModel.aggregate([
+    {
+      $group:{
+        _id:null,
+        maxPrise:{$max:"$price"}
+      }
+    }
+   ])
+
+   console.log(product)
+}
+ 
+aggrigationAccumators();
